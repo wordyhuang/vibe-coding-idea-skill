@@ -9,6 +9,8 @@
 ```text
 请从以下仓库安装技能 vibecoding-idea-skill：
 https://gitee.com/wordy_huang/vibe-coding-idea-skill.git
+备用地址（上方不可访问时改用）：
+https://github.com/wordy_huang/vibe-coding-idea-skill.git
 
 步骤：
 1. 把仓库克隆到临时目录，不要留在我的工作区；
