@@ -76,7 +76,13 @@ bash sync-skill.sh
 bash sync-skill.sh ~/.trae/skills ~/.agents/skills
 ```
 
-同步完成后需**新开会话**才能加载新内容——已打开的会话不会重新读取技能文件。
+Windows 下系统自带的 `bash` 可能指向未安装发行版的 WSL，请用 Git Bash 执行：
+
+```bash
+& "C:\Program Files\Git\bin\bash.exe" sync-skill.sh
+```
+
+同步是镜像语义：目标目录中不存在于 `src/` 的遗留文件会被清理。同步完成后需**新开会话**才能加载新内容——已打开的会话不会重新读取技能文件。
 
 ## 设计约束
 
