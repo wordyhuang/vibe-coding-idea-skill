@@ -1,6 +1,6 @@
 # VibeCodingIdeaSkill
 
-把「我有个想法」拆成可执行需求与开工材料的 WorkBuddy 技能。产出一条五阶段流水线：需求访谈 → 外部调研 → 需求清单 → 技术方案 → 七份开工包，每份产出物在交付前都过一遍独立审计。
+把「我有个想法」拆成可执行需求与开工材料的 Agent 技能。技能内容遵循 `SKILL.md` 开放格式，不绑定单一工具——WorkBuddy、Trae 及其他支持该格式的 agent 都能加载。产出一条五阶段流水线：需求访谈 → 外部调研 → 需求清单 → 技术方案 → 七份开工包，每份产出物在交付前都过一遍独立审计。
 
 ## 这个技能做什么
 
@@ -15,36 +15,48 @@
 ## 目录结构
 
 ```
-vibecoding-idea-skill/            ← 工作区路径：.workbuddy/skills/vibecoding-idea-skill/
-├── SKILL.md                      技能主文档：五阶段流程、门禁、反模式
-├── references/                   规范层（主文档按需加载）
-│   ├── interview-playbook.md     P1 访谈手册（8 维 + 模糊词清除表）
-│   ├── research-channels.md      P2 三渠道调研口径
-│   ├── requirements-spec.md      P3 需求清单编写规范
-│   ├── tech-research.md          P4 技术方案规范（含 §0 选型访谈）
-│   ├── kickoff-package.md        P5 开工包规范（编号体系 + 七份结构 + 门槛）
-│   └── audit-rubric.md           审计规范（G/I/S/R/T/K 五组检查项）
-└── assets/
-    ├── templates/                空白模板，产出时逐份套用
-    │   ├── 访谈记录.md
-    │   ├── 待确认事项.md
-    │   ├── 需求清单.md
-    │   ├── 技术方案调研报告.md
-    │   └── 开工包/               00–07 七份
-    └── examples/mrbook/          已填写例样：会议室预约系统（只看格式，不复制内容）
+VibeCodingIdeaSkill/
+├── src/                          唯一技能源，整体复制到任意 agent 的技能目录即可用
+│   ├── SKILL.md                  技能主文档：五阶段流程、门禁、反模式
+│   ├── references/               规范层（主文档按需加载）
+│   │   ├── interview-playbook.md P1 访谈手册（8 维 + 模糊词清除表）
+│   │   ├── research-channels.md  P2 三渠道调研口径
+│   │   ├── requirements-spec.md  P3 需求清单编写规范
+│   │   ├── tech-research.md      P4 技术方案规范（含 §0 选型访谈）
+│   │   ├── kickoff-package.md    P5 开工包规范（编号体系 + 七份结构 + 门槛）
+│   │   └── audit-rubric.md       审计规范（G/I/S/R/T/K 五组检查项）
+│   └── assets/
+│       ├── templates/            空白模板，产出时逐份套用
+│       │   ├── 访谈记录.md
+│       │   ├── 待确认事项.md
+│       │   ├── 需求清单.md
+│       │   ├── 技术方案调研报告.md
+│       │   └── 开工包/           00–07 七份
+│       └── examples/mrbook/      已填写例样：会议室预约系统（只看格式，不复制内容）
+├── sync-skill.sh                 一键同步到各 agent 的技能目录
+└── README.md
 ```
 
 ## 安装与使用
 
-本技能已安装在 WorkBuddy 用户级目录（`~/.workbuddy/skills/vibecoding-idea-skill`），新建会话即可触发。触发词：做需求分析、写 PRD、评估可行性、比较技术方案、准备开工。
+技能源在 `src/`，结构就是标准的 `SKILL.md + references/ + assets/`。把它整体复制到所用 agent 的技能目录，目录名为 `vibecoding-idea-skill` 即可生效。
 
-工作区内的这份是**编辑主副本**，改动后需同步到用户级目录。用仓库根目录的脚本，一条命令搞定（自动定位路径并校验）：
+常见技能目录（按你所用 agent 的约定选择，本机已存在的会被脚本自动识别）：
+
+| Agent | 用户级技能目录 |
+|---|---|
+| WorkBuddy | `~/.workbuddy/skills/` |
+| Trae | `~/.trae/skills/` |
+| 通用 `.agents` 约定 | `~/.agents/skills/` |
+
+一条命令同步（自动定位源目录、逐个目标校验；也可显式指定一个或多个目标技能目录）：
 
 ```bash
 bash sync-skill.sh
+bash sync-skill.sh ~/.trae/skills ~/.agents/skills
 ```
 
-脚本按自身位置推导源目录，因此在任意目录执行都可用。同步完成后需**新开会话**才能加载新内容——已打开的会话不会重新读取技能文件。
+同步完成后需**新开会话**才能加载新内容——已打开的会话不会重新读取技能文件。
 
 ## 设计约束
 
