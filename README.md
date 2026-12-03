@@ -38,13 +38,13 @@ vibecoding-idea-skill/            ← 工作区路径：.workbuddy/skills/vibeco
 
 本技能已安装在 WorkBuddy 用户级目录（`~/.workbuddy/skills/vibecoding-idea-skill`），新建会话即可触发。触发词：做需求分析、写 PRD、评估可行性、比较技术方案、准备开工。
 
-工作区内的这份是**编辑主副本**，改动后需手动同步到用户级目录：
+工作区内的这份是**编辑主副本**，改动后需同步到用户级目录。用仓库根目录的脚本，一条命令搞定（自动定位路径并校验）：
 
 ```bash
-cd "E:/framework/VibeCodingIdeaSkill/.workbuddy/skills/vibecoding-idea-skill" && \
-cp -rp . "C:/Users/Administrator/.workbuddy/skills/vibecoding-idea-skill/" && \
-diff -rq . "C:/Users/Administrator/.workbuddy/skills/vibecoding-idea-skill" && echo OK
+bash sync-skill.sh
 ```
+
+脚本按自身位置推导源目录，因此在任意目录执行都可用。同步完成后需**新开会话**才能加载新内容——已打开的会话不会重新读取技能文件。
 
 ## 设计约束
 
